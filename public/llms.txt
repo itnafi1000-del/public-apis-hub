@@ -1,61 +1,74 @@
 # Public APIs Hub — AI Agent Instructions
 
-> Machine-readable directory of 2,615+ free Public APIs across 51 categories and 89+ MCP Servers.
+> Machine-readable directory of 2,615+ free Public APIs across 51 categories and 89 MCP Servers.
 > Live Website: https://itnafi1000-del.github.io/public-apis-hub/
 > Source Repository: https://github.com/itnafi1000-del/public-apis-hub
 
 ## How AI Agents Should Use This Website
 
-This site is a client-side React app, so **do not scrape HTML**. Instead, fetch the static JSON catalog endpoints below directly to discover, filter, and integrate APIs or MCP servers for the user's task.
+1. Pick the relevant category below and fetch its lightweight JSON file (recommended, 2–25 KB each), OR fetch `api/apis.json` for the full catalog.
+2. Filter entries by `auth`, `https`, and `cors`:
+   - For browser / React apps, prefer `https: true`, `cors: "Yes"`, and `auth: "No"`.
+   - If `auth` is `"apiKey"` or `"OAuth"`, store credentials in `.env` or a backend proxy.
+   - If `cors` is `"No"` or `"Unknown"`, route requests through a backend or dev proxy.
+3. Read the selected API's `url` documentation for exact endpoints and parameters, then implement the integration cleanly.
 
-## Direct JSON Endpoints
+## Core JSON Endpoints
 
-- **Categories Summary (51 categories + counts):**
-  `https://itnafi1000-del.github.io/public-apis-hub/api/categories.json`
-- **All Public APIs (2,615 entries):**
-  `https://itnafi1000-del.github.io/public-apis-hub/api/apis.json`
-- **All MCP Servers (89 entries):**
-  `https://itnafi1000-del.github.io/public-apis-hub/api/mcp-servers.json`
+- Categories Index: https://itnafi1000-del.github.io/public-apis-hub/api/categories.json
+- Full API Catalog (2615 APIs): https://itnafi1000-del.github.io/public-apis-hub/api/apis.json
+- MCP Servers (89 servers): https://itnafi1000-del.github.io/public-apis-hub/api/mcp-servers.json
 
-## JSON Schemas
+## Per-Category JSON Endpoints (51 Categories)
 
-### `api/apis.json` (Array of API objects)
-```json
-{
-  "id": "open-meteo",
-  "name": "Open-Meteo",
-  "url": "https://open-meteo.com/",
-  "description": "Global weather forecast API for non-commercial use",
-  "auth": "No",
-  "https": true,
-  "cors": "Yes",
-  "category": "Weather"
-}
-```
-- `auth`: `"No"` | `"apiKey"` | `"OAuth"` | `"X-Mashape-Key"` | `"User-Agent"`
-- `https`: `true` | `false`
-- `cors`: `"Yes"` | `"No"` | `"Unknown"`
-
-### `api/mcp-servers.json` (Array of MCP server objects)
-```json
-{
-  "id": "example-mcp",
-  "name": "Example MCP",
-  "url": "https://github.com/...",
-  "description": "Server description",
-  "auth": "No",
-  "transport": ["stdio", "HTTP"],
-  "installLinks": [{ "label": "npm", "url": "https://..." }]
-}
-```
-
-## Autonomous Agent Workflow (Step-by-Step)
-
-1. **Discover Candidates:** Fetch `https://itnafi1000-del.github.io/public-apis-hub/api/apis.json` (or `mcp-servers.json` if the user wants an MCP server).
-2. **Filter by User Need & Compatibility:**
-   - Match `name`, `description`, or `category` against the user's request.
-   - For **frontend / browser / React** apps, prioritize `https: true`, `cors: "Yes"`, and `auth: "No"` so the user can run it with zero API key setup or CORS errors.
-   - If `auth` is `"apiKey"` or `"OAuth"`, inform the user to put credentials in `.env` (e.g., `VITE_API_KEY`) or a backend proxy — never hardcode secrets in client code.
-   - If `cors` is `"No"` or `"Unknown"`, route requests through a backend endpoint, serverless function, or dev server proxy.
-3. **Read Official Docs:** Fetch or inspect the chosen API's `url` field to confirm exact endpoint paths, query parameters, rate limits, and JSON response format.
-4. **Implement Cleanly:** Write production-ready integration code (e.g., `fetch()` with `AbortController`, loading/error/empty states, and proper TypeScript/JSDoc types) and explain to the user which API was selected from Public APIs Hub.
+- Animals (24): https://itnafi1000-del.github.io/public-apis-hub/api/categories/animals.json
+- Anime (21): https://itnafi1000-del.github.io/public-apis-hub/api/categories/anime.json
+- Anti-Malware (18): https://itnafi1000-del.github.io/public-apis-hub/api/categories/anti-malware.json
+- Art & Design (38): https://itnafi1000-del.github.io/public-apis-hub/api/categories/art-design.json
+- Authentication & Authorization (8): https://itnafi1000-del.github.io/public-apis-hub/api/categories/authentication-authorization.json
+- Blockchain (22): https://itnafi1000-del.github.io/public-apis-hub/api/categories/blockchain.json
+- Books (33): https://itnafi1000-del.github.io/public-apis-hub/api/categories/books.json
+- Business (62): https://itnafi1000-del.github.io/public-apis-hub/api/categories/business.json
+- Calendar (29): https://itnafi1000-del.github.io/public-apis-hub/api/categories/calendar.json
+- Cloud Storage & File Sharing (20): https://itnafi1000-del.github.io/public-apis-hub/api/categories/cloud-storage-file-sharing.json
+- Continuous Integration (6): https://itnafi1000-del.github.io/public-apis-hub/api/categories/continuous-integration.json
+- Cryptocurrency (118): https://itnafi1000-del.github.io/public-apis-hub/api/categories/cryptocurrency.json
+- Currency Exchange (36): https://itnafi1000-del.github.io/public-apis-hub/api/categories/currency-exchange.json
+- Data Validation (20): https://itnafi1000-del.github.io/public-apis-hub/api/categories/data-validation.json
+- Development (265): https://itnafi1000-del.github.io/public-apis-hub/api/categories/development.json
+- Dictionaries (17): https://itnafi1000-del.github.io/public-apis-hub/api/categories/dictionaries.json
+- Documents & Productivity (72): https://itnafi1000-del.github.io/public-apis-hub/api/categories/documents-productivity.json
+- Email (54): https://itnafi1000-del.github.io/public-apis-hub/api/categories/email.json
+- Entertainment (21): https://itnafi1000-del.github.io/public-apis-hub/api/categories/entertainment.json
+- Environment (36): https://itnafi1000-del.github.io/public-apis-hub/api/categories/environment.json
+- Events (8): https://itnafi1000-del.github.io/public-apis-hub/api/categories/events.json
+- Finance (129): https://itnafi1000-del.github.io/public-apis-hub/api/categories/finance.json
+- Food & Drink (39): https://itnafi1000-del.github.io/public-apis-hub/api/categories/food-drink.json
+- Games & Comics (124): https://itnafi1000-del.github.io/public-apis-hub/api/categories/games-comics.json
+- Geocoding (128): https://itnafi1000-del.github.io/public-apis-hub/api/categories/geocoding.json
+- Government (146): https://itnafi1000-del.github.io/public-apis-hub/api/categories/government.json
+- Health (55): https://itnafi1000-del.github.io/public-apis-hub/api/categories/health.json
+- Jobs (49): https://itnafi1000-del.github.io/public-apis-hub/api/categories/jobs.json
+- Machine Learning (70): https://itnafi1000-del.github.io/public-apis-hub/api/categories/machine-learning.json
+- Music (43): https://itnafi1000-del.github.io/public-apis-hub/api/categories/music.json
+- News (26): https://itnafi1000-del.github.io/public-apis-hub/api/categories/news.json
+- Open Data (106): https://itnafi1000-del.github.io/public-apis-hub/api/categories/open-data.json
+- Open Source Projects (11): https://itnafi1000-del.github.io/public-apis-hub/api/categories/open-source-projects.json
+- Patent (6): https://itnafi1000-del.github.io/public-apis-hub/api/categories/patent.json
+- Personality (28): https://itnafi1000-del.github.io/public-apis-hub/api/categories/personality.json
+- Phone (12): https://itnafi1000-del.github.io/public-apis-hub/api/categories/phone.json
+- Photography (41): https://itnafi1000-del.github.io/public-apis-hub/api/categories/photography.json
+- Programming (7): https://itnafi1000-del.github.io/public-apis-hub/api/categories/programming.json
+- Science & Math (64): https://itnafi1000-del.github.io/public-apis-hub/api/categories/science-math.json
+- Security (75): https://itnafi1000-del.github.io/public-apis-hub/api/categories/security.json
+- Shopping (41): https://itnafi1000-del.github.io/public-apis-hub/api/categories/shopping.json
+- Social (70): https://itnafi1000-del.github.io/public-apis-hub/api/categories/social.json
+- Sports & Fitness (82): https://itnafi1000-del.github.io/public-apis-hub/api/categories/sports-fitness.json
+- Test Data (37): https://itnafi1000-del.github.io/public-apis-hub/api/categories/test-data.json
+- Text Analysis (21): https://itnafi1000-del.github.io/public-apis-hub/api/categories/text-analysis.json
+- Tracking (12): https://itnafi1000-del.github.io/public-apis-hub/api/categories/tracking.json
+- Transportation (107): https://itnafi1000-del.github.io/public-apis-hub/api/categories/transportation.json
+- URL Shorteners (21): https://itnafi1000-del.github.io/public-apis-hub/api/categories/url-shorteners.json
+- Vehicle (22): https://itnafi1000-del.github.io/public-apis-hub/api/categories/vehicle.json
+- Video (66): https://itnafi1000-del.github.io/public-apis-hub/api/categories/video.json
+- Weather (49): https://itnafi1000-del.github.io/public-apis-hub/api/categories/weather.json

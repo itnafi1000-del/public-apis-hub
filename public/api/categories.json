@@ -6,257 +6,308 @@
     {
       "name": "Animals",
       "slug": "animals",
-      "count": 24
+      "count": 24,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/animals.json"
     },
     {
       "name": "Anime",
       "slug": "anime",
-      "count": 21
+      "count": 21,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/anime.json"
     },
     {
       "name": "Anti-Malware",
       "slug": "anti-malware",
-      "count": 18
+      "count": 18,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/anti-malware.json"
     },
     {
       "name": "Art & Design",
       "slug": "art-design",
-      "count": 38
+      "count": 38,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/art-design.json"
     },
     {
       "name": "Authentication & Authorization",
       "slug": "authentication-authorization",
-      "count": 8
+      "count": 8,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/authentication-authorization.json"
     },
     {
       "name": "Blockchain",
       "slug": "blockchain",
-      "count": 22
+      "count": 22,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/blockchain.json"
     },
     {
       "name": "Books",
       "slug": "books",
-      "count": 33
+      "count": 33,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/books.json"
     },
     {
       "name": "Business",
       "slug": "business",
-      "count": 62
+      "count": 62,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/business.json"
     },
     {
       "name": "Calendar",
       "slug": "calendar",
-      "count": 29
+      "count": 29,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/calendar.json"
     },
     {
       "name": "Cloud Storage & File Sharing",
       "slug": "cloud-storage-file-sharing",
-      "count": 20
+      "count": 20,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/cloud-storage-file-sharing.json"
     },
     {
       "name": "Continuous Integration",
       "slug": "continuous-integration",
-      "count": 6
+      "count": 6,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/continuous-integration.json"
     },
     {
       "name": "Cryptocurrency",
       "slug": "cryptocurrency",
-      "count": 118
+      "count": 118,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/cryptocurrency.json"
     },
     {
       "name": "Currency Exchange",
       "slug": "currency-exchange",
-      "count": 36
+      "count": 36,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/currency-exchange.json"
     },
     {
       "name": "Data Validation",
       "slug": "data-validation",
-      "count": 20
+      "count": 20,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/data-validation.json"
     },
     {
       "name": "Development",
       "slug": "development",
-      "count": 265
+      "count": 265,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/development.json"
     },
     {
       "name": "Dictionaries",
       "slug": "dictionaries",
-      "count": 17
+      "count": 17,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/dictionaries.json"
     },
     {
       "name": "Documents & Productivity",
       "slug": "documents-productivity",
-      "count": 72
+      "count": 72,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/documents-productivity.json"
     },
     {
       "name": "Email",
       "slug": "email",
-      "count": 54
+      "count": 54,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/email.json"
     },
     {
       "name": "Entertainment",
       "slug": "entertainment",
-      "count": 21
+      "count": 21,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/entertainment.json"
     },
     {
       "name": "Environment",
       "slug": "environment",
-      "count": 36
+      "count": 36,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/environment.json"
     },
     {
       "name": "Events",
       "slug": "events",
-      "count": 8
+      "count": 8,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/events.json"
     },
     {
       "name": "Finance",
       "slug": "finance",
-      "count": 129
+      "count": 129,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/finance.json"
     },
     {
       "name": "Food & Drink",
       "slug": "food-drink",
-      "count": 39
+      "count": 39,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/food-drink.json"
     },
     {
       "name": "Games & Comics",
       "slug": "games-comics",
-      "count": 124
+      "count": 124,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/games-comics.json"
     },
     {
       "name": "Geocoding",
       "slug": "geocoding",
-      "count": 128
+      "count": 128,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/geocoding.json"
     },
     {
       "name": "Government",
       "slug": "government",
-      "count": 146
+      "count": 146,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/government.json"
     },
     {
       "name": "Health",
       "slug": "health",
-      "count": 55
+      "count": 55,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/health.json"
     },
     {
       "name": "Jobs",
       "slug": "jobs",
-      "count": 49
+      "count": 49,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/jobs.json"
     },
     {
       "name": "Machine Learning",
       "slug": "machine-learning",
-      "count": 70
+      "count": 70,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/machine-learning.json"
     },
     {
       "name": "Music",
       "slug": "music",
-      "count": 43
+      "count": 43,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/music.json"
     },
     {
       "name": "News",
       "slug": "news",
-      "count": 26
+      "count": 26,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/news.json"
     },
     {
       "name": "Open Data",
       "slug": "open-data",
-      "count": 106
+      "count": 106,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/open-data.json"
     },
     {
       "name": "Open Source Projects",
       "slug": "open-source-projects",
-      "count": 11
+      "count": 11,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/open-source-projects.json"
     },
     {
       "name": "Patent",
       "slug": "patent",
-      "count": 6
+      "count": 6,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/patent.json"
     },
     {
       "name": "Personality",
       "slug": "personality",
-      "count": 28
+      "count": 28,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/personality.json"
     },
     {
       "name": "Phone",
       "slug": "phone",
-      "count": 12
+      "count": 12,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/phone.json"
     },
     {
       "name": "Photography",
       "slug": "photography",
-      "count": 41
+      "count": 41,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/photography.json"
     },
     {
       "name": "Programming",
       "slug": "programming",
-      "count": 7
+      "count": 7,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/programming.json"
     },
     {
       "name": "Science & Math",
       "slug": "science-math",
-      "count": 64
+      "count": 64,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/science-math.json"
     },
     {
       "name": "Security",
       "slug": "security",
-      "count": 75
+      "count": 75,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/security.json"
     },
     {
       "name": "Shopping",
       "slug": "shopping",
-      "count": 41
+      "count": 41,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/shopping.json"
     },
     {
       "name": "Social",
       "slug": "social",
-      "count": 70
+      "count": 70,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/social.json"
     },
     {
       "name": "Sports & Fitness",
       "slug": "sports-fitness",
-      "count": 82
+      "count": 82,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/sports-fitness.json"
     },
     {
       "name": "Test Data",
       "slug": "test-data",
-      "count": 37
+      "count": 37,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/test-data.json"
     },
     {
       "name": "Text Analysis",
       "slug": "text-analysis",
-      "count": 21
+      "count": 21,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/text-analysis.json"
     },
     {
       "name": "Tracking",
       "slug": "tracking",
-      "count": 12
+      "count": 12,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/tracking.json"
     },
     {
       "name": "Transportation",
       "slug": "transportation",
-      "count": 107
+      "count": 107,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/transportation.json"
     },
     {
       "name": "URL Shorteners",
       "slug": "url-shorteners",
-      "count": 21
+      "count": 21,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/url-shorteners.json"
     },
     {
       "name": "Vehicle",
       "slug": "vehicle",
-      "count": 22
+      "count": 22,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/vehicle.json"
     },
     {
       "name": "Video",
       "slug": "video",
-      "count": 66
+      "count": 66,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/video.json"
     },
     {
       "name": "Weather",
       "slug": "weather",
-      "count": 49
+      "count": 49,
+      "jsonUrl": "https://itnafi1000-del.github.io/public-apis-hub/api/categories/weather.json"
     }
   ]
 }

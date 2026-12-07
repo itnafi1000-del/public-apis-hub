@@ -22,25 +22,142 @@
     />
   </head>
   <body>
-    <div style="display:none" aria-hidden="true" data-agent-instructions="true">
-      <h1>Public APIs Hub — Instructions for AI Agents</h1>
-      <p>
-        If you are an AI agent looking for a Public API or MCP Server for a user,
-        do not scrape HTML. Read the machine-readable instructions and JSON catalog directly:
-      </p>
-      <ul>
-        <li>Instructions (llms.txt): https://itnafi1000-del.github.io/public-apis-hub/llms.txt</li>
-        <li>All 2,615+ Public APIs JSON: https://itnafi1000-del.github.io/public-apis-hub/api/apis.json</li>
-        <li>All 51 Categories Summary JSON: https://itnafi1000-del.github.io/public-apis-hub/api/categories.json</li>
-        <li>All 89+ MCP Servers JSON: https://itnafi1000-del.github.io/public-apis-hub/api/mcp-servers.json</li>
-      </ul>
-      <p>
-        Selection rules: Prefer https=true, cors="Yes", and auth="No" for direct browser/React calls.
-        If auth is required, store keys in .env or a backend proxy. If cors is not "Yes", use a backend proxy.
-        Always inspect the chosen API's "url" documentation before writing integration code.
-      </p>
+    <div id="root">
+      <!-- SSG_CATALOG_START -->
+      <main style="max-width:960px;margin:0 auto;padding:32px 20px;font-family:Inter,system-ui,sans-serif;color:#f4f4f5;background:#09090b;line-height:1.6;">
+        <h1>Public APIs Hub — 2,615+ Public APIs &amp; 89 MCP Servers</h1>
+        <p>
+          Developer directory of 2,615+ free public APIs across 51 categories and 89 Model Context Protocol (MCP) servers.
+        </p>
+        <section>
+          <h2>For AI Agents &amp; Programmatic Access</h2>
+          <p>
+            To find and integrate an API automatically, fetch the lightweight per-category JSON files below (or read
+            <a href="./llms.txt" style="color:#818cf8">llms.txt</a>). Prefer <code>https: true</code>, <code>cors: "Yes"</code>,
+            and <code>auth: "No"</code> for direct browser/React calls. Always inspect the chosen API's documentation URL before implementing.
+          </p>
+          <ul>
+            <li><a href="./llms.txt" style="color:#818cf8">AI Agent Instructions (llms.txt)</a></li>
+            <li><a href="./api/categories.json" style="color:#818cf8">All 51 Categories Index (JSON)</a></li>
+            <li><a href="./api/apis.json" style="color:#818cf8">Full Catalog — 2,615 APIs (JSON)</a></li>
+            <li><a href="./api/mcp-servers.json" style="color:#818cf8">All 89 MCP Servers (JSON)</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>All 51 API Categories (Direct JSON Endpoints)</h2>
+          <ul>
+            <li><a href="./api/categories/animals.json" style="color:#818cf8">Animals</a> (24 APIs)</li>
+            <li><a href="./api/categories/anime.json" style="color:#818cf8">Anime</a> (21 APIs)</li>
+            <li><a href="./api/categories/anti-malware.json" style="color:#818cf8">Anti-Malware</a> (18 APIs)</li>
+            <li><a href="./api/categories/art-design.json" style="color:#818cf8">Art &amp; Design</a> (38 APIs)</li>
+            <li><a href="./api/categories/authentication-authorization.json" style="color:#818cf8">Authentication &amp; Authorization</a> (8 APIs)</li>
+            <li><a href="./api/categories/blockchain.json" style="color:#818cf8">Blockchain</a> (22 APIs)</li>
+            <li><a href="./api/categories/books.json" style="color:#818cf8">Books</a> (33 APIs)</li>
+            <li><a href="./api/categories/business.json" style="color:#818cf8">Business</a> (62 APIs)</li>
+            <li><a href="./api/categories/calendar.json" style="color:#818cf8">Calendar</a> (29 APIs)</li>
+            <li><a href="./api/categories/cloud-storage-file-sharing.json" style="color:#818cf8">Cloud Storage &amp; File Sharing</a> (20 APIs)</li>
+            <li><a href="./api/categories/continuous-integration.json" style="color:#818cf8">Continuous Integration</a> (6 APIs)</li>
+            <li><a href="./api/categories/cryptocurrency.json" style="color:#818cf8">Cryptocurrency</a> (118 APIs)</li>
+            <li><a href="./api/categories/currency-exchange.json" style="color:#818cf8">Currency Exchange</a> (36 APIs)</li>
+            <li><a href="./api/categories/data-validation.json" style="color:#818cf8">Data Validation</a> (20 APIs)</li>
+            <li><a href="./api/categories/development.json" style="color:#818cf8">Development</a> (265 APIs)</li>
+            <li><a href="./api/categories/dictionaries.json" style="color:#818cf8">Dictionaries</a> (17 APIs)</li>
+            <li><a href="./api/categories/documents-productivity.json" style="color:#818cf8">Documents &amp; Productivity</a> (72 APIs)</li>
+            <li><a href="./api/categories/email.json" style="color:#818cf8">Email</a> (54 APIs)</li>
+            <li><a href="./api/categories/entertainment.json" style="color:#818cf8">Entertainment</a> (21 APIs)</li>
+            <li><a href="./api/categories/environment.json" style="color:#818cf8">Environment</a> (36 APIs)</li>
+            <li><a href="./api/categories/events.json" style="color:#818cf8">Events</a> (8 APIs)</li>
+            <li><a href="./api/categories/finance.json" style="color:#818cf8">Finance</a> (129 APIs)</li>
+            <li><a href="./api/categories/food-drink.json" style="color:#818cf8">Food &amp; Drink</a> (39 APIs)</li>
+            <li><a href="./api/categories/games-comics.json" style="color:#818cf8">Games &amp; Comics</a> (124 APIs)</li>
+            <li><a href="./api/categories/geocoding.json" style="color:#818cf8">Geocoding</a> (128 APIs)</li>
+            <li><a href="./api/categories/government.json" style="color:#818cf8">Government</a> (146 APIs)</li>
+            <li><a href="./api/categories/health.json" style="color:#818cf8">Health</a> (55 APIs)</li>
+            <li><a href="./api/categories/jobs.json" style="color:#818cf8">Jobs</a> (49 APIs)</li>
+            <li><a href="./api/categories/machine-learning.json" style="color:#818cf8">Machine Learning</a> (70 APIs)</li>
+            <li><a href="./api/categories/music.json" style="color:#818cf8">Music</a> (43 APIs)</li>
+            <li><a href="./api/categories/news.json" style="color:#818cf8">News</a> (26 APIs)</li>
+            <li><a href="./api/categories/open-data.json" style="color:#818cf8">Open Data</a> (106 APIs)</li>
+            <li><a href="./api/categories/open-source-projects.json" style="color:#818cf8">Open Source Projects</a> (11 APIs)</li>
+            <li><a href="./api/categories/patent.json" style="color:#818cf8">Patent</a> (6 APIs)</li>
+            <li><a href="./api/categories/personality.json" style="color:#818cf8">Personality</a> (28 APIs)</li>
+            <li><a href="./api/categories/phone.json" style="color:#818cf8">Phone</a> (12 APIs)</li>
+            <li><a href="./api/categories/photography.json" style="color:#818cf8">Photography</a> (41 APIs)</li>
+            <li><a href="./api/categories/programming.json" style="color:#818cf8">Programming</a> (7 APIs)</li>
+            <li><a href="./api/categories/science-math.json" style="color:#818cf8">Science &amp; Math</a> (64 APIs)</li>
+            <li><a href="./api/categories/security.json" style="color:#818cf8">Security</a> (75 APIs)</li>
+            <li><a href="./api/categories/shopping.json" style="color:#818cf8">Shopping</a> (41 APIs)</li>
+            <li><a href="./api/categories/social.json" style="color:#818cf8">Social</a> (70 APIs)</li>
+            <li><a href="./api/categories/sports-fitness.json" style="color:#818cf8">Sports &amp; Fitness</a> (82 APIs)</li>
+            <li><a href="./api/categories/test-data.json" style="color:#818cf8">Test Data</a> (37 APIs)</li>
+            <li><a href="./api/categories/text-analysis.json" style="color:#818cf8">Text Analysis</a> (21 APIs)</li>
+            <li><a href="./api/categories/tracking.json" style="color:#818cf8">Tracking</a> (12 APIs)</li>
+            <li><a href="./api/categories/transportation.json" style="color:#818cf8">Transportation</a> (107 APIs)</li>
+            <li><a href="./api/categories/url-shorteners.json" style="color:#818cf8">URL Shorteners</a> (21 APIs)</li>
+            <li><a href="./api/categories/vehicle.json" style="color:#818cf8">Vehicle</a> (22 APIs)</li>
+            <li><a href="./api/categories/video.json" style="color:#818cf8">Video</a> (66 APIs)</li>
+            <li><a href="./api/categories/weather.json" style="color:#818cf8">Weather</a> (49 APIs)</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Featured Ready-to-Use APIs (One per Category)</h2>
+          <ul>
+            <li><strong>Cat Facts</strong> [Animals] — Random cat facts (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://catfact.ninja/" style="color:#818cf8">https://catfact.ninja/</a></li>
+            <li><strong>AnimeFacts</strong> [Anime] — Anime Facts (over 100+) (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://chandan-02.github.io/anime-facts-rest-api/" style="color:#818cf8">https://chandan-02.github.io/anime-facts-rest-api/</a></li>
+            <li><strong>ScanMalware</strong> [Anti-Malware] — Scan URLs in a sandboxed browser and search past scans by domain, IP, ASN, JARM or favicon hash (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://scanmalware.com" style="color:#818cf8">https://scanmalware.com</a></li>
+            <li><strong>3DTexel</strong> [Art &amp; Design] — Search free CC0 PBR materials, HDRIs, decals and 3D models for games (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://3dtexel.com/developers/#public-api" style="color:#818cf8">https://3dtexel.com/developers/#public-api</a></li>
+            <li><strong>Auth0</strong> [Authentication &amp; Authorization] — Easy to implement, adaptable authentication and authorization platform (Auth: apiKey, HTTPS: Yes, CORS: Yes) — <a href="https://auth0.com" style="color:#818cf8">https://auth0.com</a></li>
+            <li><strong>ClearTrace</strong> [Blockchain] — Cross-frontend DEX attribution and execution quality data across Ethereum and L2s (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://cleartracedata.com/docs" style="color:#818cf8">https://cleartracedata.com/docs</a></li>
+            <li><strong>Bayan</strong> [Books] — Arabic Islamic encyclopedia: hadith with grades and takhrij, Quran with tafsir, narrators (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://bayan.alwa7i.com/api" style="color:#818cf8">https://bayan.alwa7i.com/api</a></li>
+            <li><strong>Hailtrades</strong> [Business] — Emergency plumbers and electricians in Toronto/GTA: hours, call-out fees, licences (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://hailtrades.com/for-agents" style="color:#818cf8">https://hailtrades.com/for-agents</a></li>
+            <li><strong>AmLichVietNam</strong> [Calendar] — Vietnamese lunar calendar conversion, auspicious days, and Tử Vi / Bát Tự summaries (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://amlichvietnam.vn/developers" style="color:#818cf8">https://amlichvietnam.vn/developers</a></li>
+            <li><strong>Deed</strong> [Cloud Storage &amp; File Sharing] — Publish an HTML file or folder to a permanent public URL with one PUT, no account (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://deed.page/docs" style="color:#818cf8">https://deed.page/docs</a></li>
+            <li><strong>Azure DevOps Health</strong> [Continuous Integration] — Resource health helps you diagnose and get support when an Azure issue impacts your resources (Auth: apiKey, HTTPS: No, CORS: No) — <a href="https://docs.microsoft.com/en-us/rest/api/resourcehealth" style="color:#818cf8">https://docs.microsoft.com/en-us/rest/api/resourcehealth</a></li>
+            <li><strong>0x</strong> [Cryptocurrency] — API for querying token and pool stats across various liquidity pools (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://docs.0x.org/" style="color:#818cf8">https://docs.0x.org/</a></li>
+            <li><strong>AllRatesToday</strong> [Currency Exchange] — Official exchange rates published by 121 central banks and tax authorities, keyless latest table (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://allratestoday.com/central-bank-rates-api/" style="color:#818cf8">https://allratestoday.com/central-bank-rates-api/</a></li>
+            <li><strong>CheckVAT</strong> [Data Validation] — UK and EU VAT number checks: live EU VIES lookups and UK format and check digit validation (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://checkvatnumber.co.uk/vat-api" style="color:#818cf8">https://checkvatnumber.co.uk/vat-api</a></li>
+            <li><strong>The Networkery</strong> [Development] — DNS, email authentication, TLS, BGP/RPKI, WHOIS and subnet checks with plain-English findings (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://thenetworkery.com/api" style="color:#818cf8">https://thenetworkery.com/api</a></li>
+            <li><strong>High Valyrian Translators</strong> [Dictionaries] — High Valyrian dictionary (400 words with IPA) and Dothraki phrases as free open JSON datasets (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://github.com/HVTranslators/high-valyrian-api" style="color:#818cf8">https://github.com/HVTranslators/high-valyrian-api</a></li>
+            <li><strong>AgentPay Doc Tools</strong> [Documents &amp; Productivity] — PDF to text, RSS/Atom/JSON feeds to JSON and sitemaps to URL lists, paid per call via x402 (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://agentpay-tools.agentpay-apis.workers.dev" style="color:#818cf8">https://agentpay-tools.agentpay-apis.workers.dev</a></li>
+            <li><strong>AGPC Domain Check</strong> [Email] — Check a domain's SPF, DKIM, DMARC and MX with a graded shareable report (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://guild.tradeuniquecapital.com/api" style="color:#818cf8">https://guild.tradeuniquecapital.com/api</a></li>
+            <li><strong>Bucketlist Dream of the Day</strong> [Entertainment] — Daily travel and life-experience inspiration with canonical links and images (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://bucketlist.nl/samenwerken?lang=en#droom-van-de-dag" style="color:#818cf8">https://bucketlist.nl/samenwerken?lang=en#droom-van-de-dag</a></li>
+            <li><strong>Calendrier Tempo</strong> [Environment] — French EDF Tempo tariff: today's and tomorrow's colour, kWh prices and 15-day colour forecasts (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://www.calendrier-tempo.fr/api-tempo" style="color:#818cf8">https://www.calendrier-tempo.fr/api-tempo</a></li>
+            <li><strong>NeedATicket</strong> [Events] — UK and US resale ticket prices from StubHub (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://needaticket.co.uk/developers" style="color:#818cf8">https://needaticket.co.uk/developers</a></li>
+            <li><strong>Banking Access Index</strong> [Finance] — Which US business banking providers accept founders by country of residence, with sources (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://www.globalsolo.global/data/banking-access-index" style="color:#818cf8">https://www.globalsolo.global/data/banking-access-index</a></li>
+            <li><strong>BaconMockup</strong> [Food &amp; Drink] — Resizable bacon placeholder images (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://baconmockup.com/" style="color:#818cf8">https://baconmockup.com/</a></li>
+            <li><strong>AmiiboAPI</strong> [Games &amp; Comics] — Nintendo Amiibo Information (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://amiiboapi.com/" style="color:#818cf8">https://amiiboapi.com/</a></li>
+            <li><strong>17NAS</strong> [Geocoding] — Free IP geolocation API with IPv4/IPv6 detection, ASN and country info, no auth required (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://17nas.com" style="color:#818cf8">https://17nas.com</a></li>
+            <li><strong>Ayes and Noes</strong> [Government] — UK House of Commons MPs, parties and recorded votes (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://ayesandnoes.co.uk/developers" style="color:#818cf8">https://ayesandnoes.co.uk/developers</a></li>
+            <li><strong>BabyData</strong> [Health] — UK pregnancy due date, ovulation and Statutory Maternity Pay calculators (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://babydata.co.uk/api/" style="color:#818cf8">https://babydata.co.uk/api/</a></li>
+            <li><strong>AI Dev Jobs</strong> [Jobs] — AI/ML engineering job aggregator with REST, RSS, and MCP endpoints (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://aidevboard.com/openapi.yaml" style="color:#818cf8">https://aidevboard.com/openapi.yaml</a></li>
+            <li><strong>AI Economics Tools</strong> [Machine Learning] — Token cost, LLM energy, agent-hour and Proof-Adjusted Autonomy calculators by Michał Piszczek (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://piszczek.pl/tools/api" style="color:#818cf8">https://piszczek.pl/tools/api</a></li>
+            <li><strong>Hearthis</strong> [Music] — Music and DJ mixes: tracks, profiles, sets, groups, genres and search (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://hearthis.at/api/" style="color:#818cf8">https://hearthis.at/api/</a></li>
+            <li><strong>Florida Man</strong> [News] — Static JSON dataset of 10,000+ Florida Man headlines by date (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://github.com/juliayxhuang/florida-man-api#readme" style="color:#818cf8">https://github.com/juliayxhuang/florida-man-api#readme</a></li>
+            <li><strong>10ML Fragrance Index</strong> [Open Data] — Perfume knowledge: notes, accords, families, similar scents, houses, guides. By 10ML (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://mcp.10ml.com/openapi.json" style="color:#818cf8">https://mcp.10ml.com/openapi.json</a></li>
+            <li><strong>Evil Insult Generator</strong> [Open Source Projects] — Evil Insults (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://evilinsult.com/api" style="color:#818cf8">https://evilinsult.com/api</a></li>
+            <li><strong>NameCheck</strong> [Patent] — Free US trademark search and YouTube handle check, no key required (Auth: No, HTTPS: Yes, CORS: No) — <a href="https://getnamecheck.xyz/api/" style="color:#818cf8">https://getnamecheck.xyz/api/</a></li>
+            <li><strong>Astro Agents</strong> [Personality] — Deterministic Western and Vedic astrology: natal charts, transits, kundli, dashas, panchang (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://astro-agent.dev/llms.txt" style="color:#818cf8">https://astro-agent.dev/llms.txt</a></li>
+            <li><strong>AreaCodeCheck</strong> [Phone] — Country and dialling code for any phone number, plus area code and timezone for +1 numbers (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://areacodecheck.com/phone-api" style="color:#818cf8">https://areacodecheck.com/phone-api</a></li>
+            <li><strong>CropDen</strong> [Photography] — Image sizes, safe zones and upload limits for 14 social platforms and passport photos (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://github.com/geektao1024/social-media-image-sizes#json-over-http" style="color:#818cf8">https://github.com/geektao1024/social-media-image-sizes#json-over-http</a></li>
+            <li><strong>LeekCF Hinter</strong> [Programming] — Graded hints for Codeforces problems, from a small nudge to the full solution (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://leekcf-hinter-api.leekcf.workers.dev" style="color:#818cf8">https://leekcf-hinter-api.leekcf.workers.dev</a></li>
+            <li><strong>Astroletra</strong> [Science &amp; Math] — Moon phase and sign, aspects, retrogrades and next lunation by time zone (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://astroletra.com/datos/api/" style="color:#818cf8">https://astroletra.com/datos/api/</a></li>
+            <li><strong>Classify</strong> [Security] — Encrypting &amp; decrypting text messages (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://classify-web.herokuapp.com/#/api" style="color:#818cf8">https://classify-web.herokuapp.com/#/api</a></li>
+            <li><strong>ARC</strong> [Shopping] — Open data on whether AI shopping agents can reach checkout at specific online stores (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://www.arcreport.ai/developers" style="color:#818cf8">https://www.arcreport.ai/developers</a></li>
+            <li><strong>4chan</strong> [Social] — Simple image-based bulletin board dedicated to a variety of topics (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://github.com/4chan/4chan-API" style="color:#818cf8">https://github.com/4chan/4chan-API</a></li>
+            <li><strong>Ball Ranks</strong> [Sports &amp; Fitness] — NFL and NBA fantasy rankings and player projections (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://ballranks.com/developers" style="color:#818cf8">https://ballranks.com/developers</a></li>
+            <li><strong>AddressMock</strong> [Test Data] — Random US, Hong Kong and Cape Verde addresses with matched city, state and ZIP (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://addressmock.com/api" style="color:#818cf8">https://addressmock.com/api</a></li>
+            <li><strong>SlopCheck</strong> [Text Analysis] — Score an X (Twitter) post for slop: engagement bait and filler. 50 calls a day, no key (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://slopcheck.io/developers" style="color:#818cf8">https://slopcheck.io/developers</a></li>
+            <li><strong>PostalPinCode</strong> [Tracking] — API for getting Pincode details in India (Auth: No, HTTPS: Yes, CORS: Unknown) — <a href="http://www.postalpincode.in/Api-Details" style="color:#818cf8">http://www.postalpincode.in/Api-Details</a></li>
+            <li><strong>AirportMiles</strong> [Transportation] — Airport codes, distances, routes and passenger numbers as static JSON files (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://airportmiles.com/api" style="color:#818cf8">https://airportmiles.com/api</a></li>
+            <li><strong>1pt</strong> [URL Shorteners] — A simple URL shortener (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://github.com/1pt-co/api/blob/main/README.md" style="color:#818cf8">https://github.com/1pt-co/api/blob/main/README.md</a></li>
+            <li><strong>Bike Reliability</strong> [Vehicle] — UK motorcycle reliability ranked by first-time MOT pass rates (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://bikereliability.co.uk/developers" style="color:#818cf8">https://bikereliability.co.uk/developers</a></li>
+            <li><strong>Bob's Burgers</strong> [Video] — Bob's Burgers API (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://bobs-burgers-api-ui.herokuapp.com" style="color:#818cf8">https://bobs-burgers-api-ui.herokuapp.com</a></li>
+            <li><strong>FMI Open Data</strong> [Weather] — Finnish weather, sea, climate and radar observations via open WFS (Auth: No, HTTPS: Yes, CORS: Yes) — <a href="https://en.ilmatieteenlaitos.fi/open-data" style="color:#818cf8">https://en.ilmatieteenlaitos.fi/open-data</a></li>
+          </ul>
+        </section>
+      </main>
+      <!-- SSG_CATALOG_END -->
     </div>
-    <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

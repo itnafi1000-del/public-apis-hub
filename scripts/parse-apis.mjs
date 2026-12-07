@@ -215,21 +215,54 @@ export function parseReadme(markdown) {
   return { apis, mcpServers, categories };
 }
 
+const SITE_BASE_URL = 'https://itnafi1000-del.github.io/public-apis-hub';
+const INDEX_HTML_PATH = path.join(PROJECT_ROOT, 'index.html');
+const LLMS_TXT_PATH = path.join(PROJECT_ROOT, 'public', 'llms.txt');
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 /**
- * Write public static API catalog files for AI agents and external consumers.
+ * Write public static API catalog files, per-category JSONs, llms.txt, and SSG fallback in index.html.
  * @param {Array} apis
  * @param {Array} mcpServers
  * @param {string} publicApiDir
  */
 function writePublicCatalog(apis, mcpServers, publicApiDir) {
   fs.mkdirSync(publicApiDir, { recursive: true });
-  const categoryCounts = new Map();
+  const categoryApiDir = path.join(publicApiDir, 'categories');
+  fs.mkdirSync(categoryApiDir, { recursive: true });
+
+  const grouped = new Map();
   for (const api of apis) {
-    categoryCounts.set(api.category, (categoryCounts.get(api.category) ?? 0) + 1);
+    if (!grouped.has(api.category)) {
+      grouped.set(api.category, []);
+    }
+    grouped.get(api.category).push(api);
   }
-  const categoriesSummary = [...categoryCounts.entries()]
-    .map(([name, count]) => ({ name, slug: slugify(name), count }))
+
+  const categoriesSummary = [...grouped.entries()]
+    .map(([name, list]) => ({
+      name,
+      slug: slugify(name),
+      count: list.length,
+      jsonUrl: `${SITE_BASE_URL}/api/categories/${slugify(name)}.json`,
+    }))
     .sort((a, b) => a.name.localeCompare(b.name));
+
+  for (const cat of categoriesSummary) {
+    const list = grouped.get(cat.name) ?? [];
+    fs.writeFileSync(
+      path.join(categoryApiDir, `${cat.slug}.json`),
+      `${JSON.stringify({ category: cat.name, slug: cat.slug, count: list.length, apis: list })}\n`,
+      'utf8'
+    );
+  }
 
   fs.writeFileSync(
     path.join(publicApiDir, 'apis.json'),
@@ -255,6 +288,111 @@ function writePublicCatalog(apis, mcpServers, publicApiDir) {
     )}\n`,
     'utf8'
   );
+
+  // Only update public/llms.txt and index.html when writing to the real project public/api dir
+  if (path.resolve(publicApiDir) === path.resolve(PUBLIC_API_DIR)) {
+    const categoryLines = categoriesSummary
+      .map((c) => `- ${c.name} (${c.count}): ${c.jsonUrl}`)
+      .join('\n');
+
+    const llmsContent = `# Public APIs Hub — AI Agent Instructions
+
+> Machine-readable directory of ${apis.length.toLocaleString()}+ free Public APIs across ${categoriesSummary.length} categories and ${mcpServers.length} MCP Servers.
+> Live Website: ${SITE_BASE_URL}/
+> Source Repository: https://github.com/itnafi1000-del/public-apis-hub
+
+## How AI Agents Should Use This Website
+
+1. Pick the relevant category below and fetch its lightweight JSON file (recommended, 2–25 KB each), OR fetch \`api/apis.json\` for the full catalog.
+2. Filter entries by \`auth\`, \`https\`, and \`cors\`:
+   - For browser / React apps, prefer \`https: true\`, \`cors: "Yes"\`, and \`auth: "No"\`.
+   - If \`auth\` is \`"apiKey"\` or \`"OAuth"\`, store credentials in \`.env\` or a backend proxy.
+   - If \`cors\` is \`"No"\` or \`"Unknown"\`, route requests through a backend or dev proxy.
+3. Read the selected API's \`url\` documentation for exact endpoints and parameters, then implement the integration cleanly.
+
+## Core JSON Endpoints
+
+- Categories Index: ${SITE_BASE_URL}/api/categories.json
+- Full API Catalog (${apis.length} APIs): ${SITE_BASE_URL}/api/apis.json
+- MCP Servers (${mcpServers.length} servers): ${SITE_BASE_URL}/api/mcp-servers.json
+
+## Per-Category JSON Endpoints (${categoriesSummary.length} Categories)
+
+${categoryLines}
+`;
+    fs.writeFileSync(LLMS_TXT_PATH, llmsContent, 'utf8');
+
+    if (fs.existsSync(INDEX_HTML_PATH)) {
+      const indexHtml = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
+      const startMarker = '<!-- SSG_CATALOG_START -->';
+      const endMarker = '<!-- SSG_CATALOG_END -->';
+      const startIdx = indexHtml.indexOf(startMarker);
+      const endIdx = indexHtml.indexOf(endMarker);
+
+      if (startIdx !== -1 && endIdx !== -1 && endIdx > startIdx) {
+        const categoryLinksHtml = categoriesSummary
+          .map(
+            (c) =>
+              `<li><a href="./api/categories/${escapeHtml(c.slug)}.json" style="color:#818cf8">${escapeHtml(c.name)}</a> (${c.count} APIs)</li>`
+          )
+          .join('\n            ');
+
+        const featuredApisHtml = categoriesSummary
+          .map((c) => {
+            const list = grouped.get(c.name) ?? [];
+            const pick =
+              list.find((a) => a.auth === 'No' && a.https && a.cors === 'Yes') ||
+              list.find((a) => a.auth === 'No' && a.https) ||
+              list[0];
+            if (!pick) return '';
+            return `<li><strong>${escapeHtml(pick.name)}</strong> [${escapeHtml(c.name)}] — ${escapeHtml(pick.description)} (Auth: ${escapeHtml(pick.auth)}, HTTPS: ${pick.https ? 'Yes' : 'No'}, CORS: ${escapeHtml(pick.cors)}) — <a href="${escapeHtml(pick.url)}" style="color:#818cf8">${escapeHtml(pick.url)}</a></li>`;
+          })
+          .filter(Boolean)
+          .join('\n            ');
+
+        const ssgBlock = `${startMarker}
+      <main style="max-width:960px;margin:0 auto;padding:32px 20px;font-family:Inter,system-ui,sans-serif;color:#f4f4f5;background:#09090b;line-height:1.6;">
+        <h1>Public APIs Hub — ${apis.length.toLocaleString()}+ Public APIs &amp; ${mcpServers.length} MCP Servers</h1>
+        <p>
+          Developer directory of ${apis.length.toLocaleString()}+ free public APIs across ${categoriesSummary.length} categories and ${mcpServers.length} Model Context Protocol (MCP) servers.
+        </p>
+        <section>
+          <h2>For AI Agents &amp; Programmatic Access</h2>
+          <p>
+            To find and integrate an API automatically, fetch the lightweight per-category JSON files below (or read
+            <a href="./llms.txt" style="color:#818cf8">llms.txt</a>). Prefer <code>https: true</code>, <code>cors: "Yes"</code>,
+            and <code>auth: "No"</code> for direct browser/React calls. Always inspect the chosen API's documentation URL before implementing.
+          </p>
+          <ul>
+            <li><a href="./llms.txt" style="color:#818cf8">AI Agent Instructions (llms.txt)</a></li>
+            <li><a href="./api/categories.json" style="color:#818cf8">All ${categoriesSummary.length} Categories Index (JSON)</a></li>
+            <li><a href="./api/apis.json" style="color:#818cf8">Full Catalog — ${apis.length.toLocaleString()} APIs (JSON)</a></li>
+            <li><a href="./api/mcp-servers.json" style="color:#818cf8">All ${mcpServers.length} MCP Servers (JSON)</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>All ${categoriesSummary.length} API Categories (Direct JSON Endpoints)</h2>
+          <ul>
+            ${categoryLinksHtml}
+          </ul>
+        </section>
+        <section>
+          <h2>Featured Ready-to-Use APIs (One per Category)</h2>
+          <ul>
+            ${featuredApisHtml}
+          </ul>
+        </section>
+      </main>
+      ${endMarker}`;
+
+        const updatedHtml =
+          indexHtml.slice(0, startIdx) +
+          ssgBlock +
+          indexHtml.slice(endIdx + endMarker.length);
+        fs.writeFileSync(INDEX_HTML_PATH, updatedHtml, 'utf8');
+      }
+    }
+  }
 }
 
 /**
