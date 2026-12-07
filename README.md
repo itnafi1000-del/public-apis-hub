@@ -29,7 +29,7 @@ A fast, static, client-side developer directory for browsing **2,615+ Public API
 - **2,615 Public APIs across 51 Categories** + **89 MCP Servers** parsed into static JSON at build time (zero backend required).
 - **Instant Search & Keyboard Shortcut:** Press `/` anywhere to focus the search bar; filters by name, description, category, or transport in real time.
 - **Faceted Filtering:** Filter by **Auth type** (`All`, `No Auth`, `apiKey`, `OAuth`, `X-Mashape-Key`, `User-Agent`), **CORS: Yes Only**, and **HTTPS Only**.
-- **One-Click Code Snippets:** Toggle between `fetch()` and `curl` snippets on any API card and copy them directly to the clipboard.
+- **One-Click Code Snippets & AI Agent Prompts:** Toggle between `fetch()`, `curl`, and a tailored **AI Prompt** (with exact Auth, CORS, and React integration instructions) on any API card and copy them directly to the clipboard.
 - **GitHub Follow / Redirect Gate:** First-time script access opens a modal directing users to [@itnafi1000-del](https://github.com/itnafi1000-del) and immediately unlocks & copies the requested snippet (persisted in `localStorage`).
 - **Bookmarks & Export:** Save favorite APIs to `localStorage` and export your shortlist as **JSON** or **Markdown**.
 - **Dark & Light Mode:** Developer-first dark theme by default with a persistent light mode toggle.

@@ -857,6 +857,16 @@ select {
   word-break: break-all;
 }
 
+.code-block-prompt {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.55;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
 /* Empty State */
 .empty-state {
   text-align: center;
