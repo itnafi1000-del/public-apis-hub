@@ -1,0 +1,23 @@
+{
+  "name": "public-apis-hub",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "parse": "node scripts/parse-apis.mjs",
+    "predev": "npm run parse",
+    "dev": "vite",
+    "prebuild": "npm run parse",
+    "build": "vite build",
+    "test": "node --test scripts/parse-apis.test.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^1.88.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.1"
+  }
+}
