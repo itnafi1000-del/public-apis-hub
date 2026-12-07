@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   Bookmark,
+  Bot,
   CheckCircle2,
   Cpu,
   Download,
@@ -323,6 +324,17 @@ export default function App() {
                 <strong>{mcpServersData.length}</strong> MCP
               </span>
             </div>
+
+            <a
+              href="./llms.txt"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-secondary"
+              title="Machine-readable instructions & JSON endpoints for AI agents (llms.txt)"
+            >
+              <Bot size={14} />
+              <span>AI Agents (llms.txt)</span>
+            </a>
 
             <button
               type="button"

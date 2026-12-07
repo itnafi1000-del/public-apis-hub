@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# AI Agent Instructions
+# https://itnafi1000-del.github.io/public-apis-hub/llms.txt

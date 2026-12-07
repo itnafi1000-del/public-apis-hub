@@ -8,6 +8,12 @@
       content="Discover, filter, and bookmark free public APIs and MCP servers for your next project."
     />
     <title>Public APIs Hub — Developer API & MCP Directory</title>
+    <link
+      rel="alternate"
+      type="text/plain"
+      href="./llms.txt"
+      title="AI Agent Instructions (llms.txt)"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,6 +22,24 @@
     />
   </head>
   <body>
+    <div style="display:none" aria-hidden="true" data-agent-instructions="true">
+      <h1>Public APIs Hub — Instructions for AI Agents</h1>
+      <p>
+        If you are an AI agent looking for a Public API or MCP Server for a user,
+        do not scrape HTML. Read the machine-readable instructions and JSON catalog directly:
+      </p>
+      <ul>
+        <li>Instructions (llms.txt): https://itnafi1000-del.github.io/public-apis-hub/llms.txt</li>
+        <li>All 2,615+ Public APIs JSON: https://itnafi1000-del.github.io/public-apis-hub/api/apis.json</li>
+        <li>All 51 Categories Summary JSON: https://itnafi1000-del.github.io/public-apis-hub/api/categories.json</li>
+        <li>All 89+ MCP Servers JSON: https://itnafi1000-del.github.io/public-apis-hub/api/mcp-servers.json</li>
+      </ul>
+      <p>
+        Selection rules: Prefer https=true, cors="Yes", and auth="No" for direct browser/React calls.
+        If auth is required, store keys in .env or a backend proxy. If cors is not "Yes", use a backend proxy.
+        Always inspect the chosen API's "url" documentation before writing integration code.
+      </p>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

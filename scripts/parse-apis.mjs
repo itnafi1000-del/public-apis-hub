@@ -12,6 +12,7 @@ export const DEFAULT_README_PATH =
 
 export const APIS_OUTPUT_PATH = path.join(PROJECT_ROOT, 'src', 'data', 'apis.json');
 export const MCP_OUTPUT_PATH = path.join(PROJECT_ROOT, 'src', 'data', 'mcp-servers.json');
+export const PUBLIC_API_DIR = path.join(PROJECT_ROOT, 'public', 'api');
 
 /**
  * Create a URL-safe slug from a string.
@@ -215,18 +216,64 @@ export function parseReadme(markdown) {
 }
 
 /**
+ * Write public static API catalog files for AI agents and external consumers.
+ * @param {Array} apis
+ * @param {Array} mcpServers
+ * @param {string} publicApiDir
+ */
+function writePublicCatalog(apis, mcpServers, publicApiDir) {
+  fs.mkdirSync(publicApiDir, { recursive: true });
+  const categoryCounts = new Map();
+  for (const api of apis) {
+    categoryCounts.set(api.category, (categoryCounts.get(api.category) ?? 0) + 1);
+  }
+  const categoriesSummary = [...categoryCounts.entries()]
+    .map(([name, count]) => ({ name, slug: slugify(name), count }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  fs.writeFileSync(
+    path.join(publicApiDir, 'apis.json'),
+    `${JSON.stringify(apis)}\n`,
+    'utf8'
+  );
+  fs.writeFileSync(
+    path.join(publicApiDir, 'mcp-servers.json'),
+    `${JSON.stringify(mcpServers)}\n`,
+    'utf8'
+  );
+  fs.writeFileSync(
+    path.join(publicApiDir, 'categories.json'),
+    `${JSON.stringify(
+      {
+        totalApis: apis.length,
+        totalCategories: categoriesSummary.length,
+        totalMcpServers: mcpServers.length,
+        categories: categoriesSummary,
+      },
+      null,
+      2
+    )}\n`,
+    'utf8'
+  );
+}
+
+/**
  * Run the parser and write output JSON files.
- * @param {{ readmePath?: string, apisOut?: string, mcpOut?: string }} [options]
+ * @param {{ readmePath?: string, apisOut?: string, mcpOut?: string, publicApiDir?: string }} [options]
  */
 export function runParser(options = {}) {
   const readmePath = options.readmePath ?? DEFAULT_README_PATH;
   const apisOut = options.apisOut ?? APIS_OUTPUT_PATH;
   const mcpOut = options.mcpOut ?? MCP_OUTPUT_PATH;
+  const publicApiDir = options.publicApiDir ?? PUBLIC_API_DIR;
 
   if (!fs.existsSync(readmePath)) {
     if (fs.existsSync(apisOut) && fs.existsSync(mcpOut)) {
+      const existingApis = JSON.parse(fs.readFileSync(apisOut, 'utf8'));
+      const existingMcp = JSON.parse(fs.readFileSync(mcpOut, 'utf8'));
+      writePublicCatalog(existingApis, existingMcp, publicApiDir);
       console.log(
-        `[parse-apis] Source README not found at "${readmePath}". Keeping existing JSON files.`
+        `[parse-apis] Source README not found at "${readmePath}". Kept existing JSON files and synced public/api/.`
       );
       return null;
     }
@@ -241,6 +288,7 @@ export function runParser(options = {}) {
 
   fs.writeFileSync(apisOut, `${JSON.stringify(apis, null, 2)}\n`, 'utf8');
   fs.writeFileSync(mcpOut, `${JSON.stringify(mcpServers, null, 2)}\n`, 'utf8');
+  writePublicCatalog(apis, mcpServers, publicApiDir);
 
   console.log(
     `[parse-apis] Parsed ${apis.length} APIs across ${categories.length} categories and ${mcpServers.length} MCP servers.`
